@@ -1683,7 +1683,11 @@
 
             // 5. === ההחלטה החשובה ===
             // הצג עברית אם הדפדפן בעברית *או* אם המשתמש בא מאתר עברי
-            if (isBrowserHebrew || isFromHebrewSite) {
+            // A link from the site says the language: ?lang=he or ?lang=en (2026-12-08, the signup block on mydailyjourneys.com)
+            const linkLang = new URLSearchParams(window.location.search).get('lang');
+            if (linkLang === 'he' || linkLang === 'en') {
+                showLanguage(linkLang);
+            } else if (isBrowserHebrew || isFromHebrewSite) {
                 showLanguage('he');
             } else {
                 showLanguage('en'); // אחרת, ברירת המחדל היא אנגלית
